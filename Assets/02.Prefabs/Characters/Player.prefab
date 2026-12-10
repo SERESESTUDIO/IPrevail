@@ -1,0 +1,450 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2454886444419676504
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4272640360200543779}
+  - component: {fileID: 319238249105769491}
+  - component: {fileID: 7259642194349540782}
+  - component: {fileID: 4284234775795628533}
+  m_Layer: 0
+  m_Name: FreeMode
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4272640360200543779
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2454886444419676504}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3897723423213772339}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &319238249105769491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2454886444419676504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20f7af7a14e37bf4780248b6d439a8f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Systems::SERES.Systems.CharacterSystem.CharacterController
+  manager: {fileID: 2020251093159150052}
+  myMode: 0
+  onFixedAction:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7259642194349540782}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterMove, Mechanics
+        m_MethodName: Action
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4284234775795628533}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterJump, Mechanics
+        m_MethodName: Action
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onAction:
+    m_PersistentCalls:
+      m_Calls: []
+  onReset:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7259642194349540782}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterMove, Mechanics
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4284234775795628533}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterJump, Mechanics
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &7259642194349540782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2454886444419676504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 668af9f94ec929d49a7f418896bdeae7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanics::SERES.Mechanics.CharacterMove
+  rBody: {fileID: 1113507585798263939}
+  characterAnimations: {fileID: 5073472516336411785}
+  characterInputs: {fileID: 3702515848602098341}
+  speed: 6
+  acceleration: 8
+  rotationSpeed: 800
+  oppositeAngle: 90
+  oppositeSpeedMultiplier: 3
+--- !u!114 &4284234775795628533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2454886444419676504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06bb8c7756c8a484db9b3407de01974f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanics::CharacterJump
+  rBody: {fileID: 1113507585798263939}
+  characterSensors: {fileID: 8657630910771707115}
+  characterAnimations: {fileID: 5073472516336411785}
+  characterInputs: {fileID: 3702515848602098341}
+  _force: 1
+  _acceleration: 2
+--- !u!1 &3783573268992157027
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2001902560801347997}
+  - component: {fileID: 8657630910771707115}
+  m_Layer: 0
+  m_Name: Sensors
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2001902560801347997
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3783573268992157027}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3897723423213772339}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8657630910771707115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3783573268992157027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc8fa2c41d1d624aa82a8b2364ceeb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanics::SERES.Mechanics.CharacterSensors
+  rBody: {fileID: 1113507585798263939}
+  _sensorBlock:
+    frontFloor:
+      hitMask:
+        serializedVersion: 2
+        m_Bits: 64
+      distance: 50
+      limit: 0.5
+      offset: {x: 0, y: 0.45, z: 0.5}
+      activeColor: {r: 0.13181043, g: 1, b: 0, a: 1}
+      inactiveColor: {r: 1, g: 0, b: 0, a: 1}
+      active: 0
+    centralFloor:
+      hitMask:
+        serializedVersion: 2
+        m_Bits: 64
+      distance: 50
+      limit: 0.5
+      offset: {x: 0, y: 0.45, z: 0}
+      activeColor: {r: 0.13333334, g: 1, b: 0, a: 1}
+      inactiveColor: {r: 1, g: 0, b: 0, a: 1}
+      active: 0
+    backFloor:
+      hitMask:
+        serializedVersion: 2
+        m_Bits: 64
+      distance: 50
+      limit: 0.5
+      offset: {x: 0, y: 0.45, z: -0.5}
+      activeColor: {r: 0.13333334, g: 1, b: 0, a: 1}
+      inactiveColor: {r: 1, g: 0, b: 0, a: 1}
+      active: 0
+--- !u!1 &3984040797247498077
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3897723423213772339}
+  - component: {fileID: 1113507585798263939}
+  - component: {fileID: 7483221294262252816}
+  - component: {fileID: 2020251093159150052}
+  - component: {fileID: 8564699906349145489}
+  - component: {fileID: 3702515848602098341}
+  m_Layer: 0
+  m_Name: Player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3897723423213772339
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3984040797247498077}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8211905107884040429}
+  - {fileID: 2001902560801347997}
+  - {fileID: 4272640360200543779}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!54 &1113507585798263939
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3984040797247498077}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
+--- !u!136 &7483221294262252816
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3984040797247498077}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.25
+  m_Height: 1.44
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.72, z: 0}
+--- !u!114 &2020251093159150052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3984040797247498077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2377887a47e0654449d815089528bd8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Systems::SERES.Systems.CharacterSystem.CharacterManager
+  _gameMode: 0
+--- !u!114 &8564699906349145489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3984040797247498077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ded2155b26ecd042b7c9b62f0397954, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanics::SERES.Mechanics.CharacterCameraTarget
+--- !u!114 &3702515848602098341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3984040797247498077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f5f9b5269981a04ba89474c8ba49180, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanics::SERES.Mechanics.CharacterInputs
+  move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  jump: {fileID: 4843881589880057896, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!1001 &8537757622476572422
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3897723423213772339}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_Name
+      value: Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 94edd7cd6234edd4da32d91fd8af4bf3, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5073472516336411785}
+  m_SourcePrefab: {fileID: 100100000, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+--- !u!95 &2816615618505685655 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+  m_PrefabInstance: {fileID: 8537757622476572422}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8211905107884040429 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+  m_PrefabInstance: {fileID: 8537757622476572422}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8844326963051280983 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 15dbbeada9919404f9484fc05a54e135, type: 3}
+  m_PrefabInstance: {fileID: 8537757622476572422}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5073472516336411785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8844326963051280983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e56720af73f08df469f648871781779c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanics::SERES.Mechanics.CharacterAnimations
+  animator: {fileID: 2816615618505685655}
+  characterSensors: {fileID: 8657630910771707115}
+  velocityParam: Velocity
+  floorParam: Floor
+  jumpParam: Jump
+  doubleJumpParam: DoubleJump
