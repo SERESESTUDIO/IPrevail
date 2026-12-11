@@ -63,6 +63,7 @@ namespace SERES.Mechanics
             Vector3 finalPosition = passPosition;
             if(passPosition.z >= characterZone.backLimit && characterZone.activeBackLimit) finalPosition.z = characterZone.backLimit;
             if(passPosition.z <= characterZone.frontLimit && characterZone.activeFrontLimit) finalPosition.z = characterZone.frontLimit;
+            if(passPosition.y >= characterZone.frontLimit && characterZone.activeFrontLimit) finalPosition.z = characterZone.frontLimit;
             return finalPosition;
         }
         public void Reset()
