@@ -1,5 +1,198 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1188241370814188085
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8985445506785521043}
+  - component: {fileID: 5374203825083705039}
+  - component: {fileID: 2035504040439389927}
+  - component: {fileID: 1249127092515711971}
+  - component: {fileID: 834286781049604447}
+  m_Layer: 0
+  m_Name: LateralMode
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8985445506785521043
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1188241370814188085}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3897723423213772339}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5374203825083705039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1188241370814188085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20f7af7a14e37bf4780248b6d439a8f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Systems::SERES.Systems.CharacterSystem.CharacterController
+  manager: {fileID: 2020251093159150052}
+  myMode: 1
+  onFixedAction:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2035504040439389927}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterLateralMove, Mechanics
+        m_MethodName: Action
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1249127092515711971}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterJump, Mechanics
+        m_MethodName: Action
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 834286781049604447}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterAttack, Mechanics
+        m_MethodName: Action
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onAction:
+    m_PersistentCalls:
+      m_Calls: []
+  onReset:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2035504040439389927}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterLateralMove, Mechanics
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1249127092515711971}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterJump, Mechanics
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 834286781049604447}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterAttack, Mechanics
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2035504040439389927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1188241370814188085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e31b853d9176e844a9da835bbe4a759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanics::SERES.Mechanics.CharacterLateralMove
+  rBody: {fileID: 1113507585798263939}
+  characterInputs: {fileID: 3702515848602098341}
+  characterAnimations: {fileID: 5073472516336411785}
+  centeredSmooth: 1
+  speed: 6
+  acceleration: 8
+  rotationSpeed: 7
+  facingYaw: 180
+--- !u!114 &1249127092515711971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1188241370814188085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06bb8c7756c8a484db9b3407de01974f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanics::SERES.Mechanics.CharacterJump
+  rBody: {fileID: 1113507585798263939}
+  characterSensors: {fileID: 8657630910771707115}
+  characterAnimations: {fileID: 5073472516336411785}
+  characterInputs: {fileID: 3702515848602098341}
+  _force: 1
+  _acceleration: 2
+--- !u!114 &834286781049604447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1188241370814188085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbef918692a81614fbb8c9204ab3592b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanics::SERES.Mechanics.CharacterAttack
+  characterInputs: {fileID: 3702515848602098341}
+  characterAnimations: {fileID: 5073472516336411785}
+  startPunchIndex: 0
+  finalPunchIndex: 2
+  startKickIndex: 3
+  finalKickIndex: 5
+  attackDefinitions:
+  - {fileID: 11400000, guid: 85876e929d91d9440a3b729c565d8505, type: 2}
+  - {fileID: 11400000, guid: fbbf14ddeee43854d97a77e094e1025c, type: 2}
+  - {fileID: 11400000, guid: 92355d574cda6a24ea77ca1bb77d4ac5, type: 2}
+  - {fileID: 11400000, guid: a1677591a3238994488c6e36c4a0db28, type: 2}
+  - {fileID: 11400000, guid: cd2347a33c1d88e47b50f89a001184eb, type: 2}
+  - {fileID: 11400000, guid: 3f34dfbc3814b0348a730a349048a8b1, type: 2}
 --- !u!1 &2454886444419676504
 GameObject:
   m_ObjectHideFlags: 0
@@ -12,6 +205,7 @@ GameObject:
   - component: {fileID: 319238249105769491}
   - component: {fileID: 7259642194349540782}
   - component: {fileID: 4284234775795628533}
+  - component: {fileID: 5314901450014418304}
   m_Layer: 0
   m_Name: FreeMode
   m_TagString: Untagged
@@ -75,6 +269,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 5314901450014418304}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterAttack, Mechanics
+        m_MethodName: Action
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onAction:
     m_PersistentCalls:
       m_Calls: []
@@ -95,6 +301,18 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 4284234775795628533}
         m_TargetAssemblyTypeName: SERES.Mechanics.CharacterJump, Mechanics
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 5314901450014418304}
+        m_TargetAssemblyTypeName: SERES.Mechanics.CharacterAttack, Mechanics
         m_MethodName: Reset
         m_Mode: 1
         m_Arguments:
@@ -143,6 +361,31 @@ MonoBehaviour:
   characterInputs: {fileID: 3702515848602098341}
   _force: 1
   _acceleration: 2
+--- !u!114 &5314901450014418304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2454886444419676504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbef918692a81614fbb8c9204ab3592b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanics::SERES.Mechanics.CharacterAttack
+  characterInputs: {fileID: 3702515848602098341}
+  characterAnimations: {fileID: 5073472516336411785}
+  startPunchIndex: 0
+  finalPunchIndex: 2
+  startKickIndex: 3
+  finalKickIndex: 5
+  attackDefinitions:
+  - {fileID: 11400000, guid: 85876e929d91d9440a3b729c565d8505, type: 2}
+  - {fileID: 11400000, guid: fbbf14ddeee43854d97a77e094e1025c, type: 2}
+  - {fileID: 11400000, guid: 92355d574cda6a24ea77ca1bb77d4ac5, type: 2}
+  - {fileID: 11400000, guid: a1677591a3238994488c6e36c4a0db28, type: 2}
+  - {fileID: 11400000, guid: cd2347a33c1d88e47b50f89a001184eb, type: 2}
+  - {fileID: 11400000, guid: 3f34dfbc3814b0348a730a349048a8b1, type: 2}
 --- !u!1 &3783573268992157027
 GameObject:
   m_ObjectHideFlags: 0
@@ -256,6 +499,7 @@ Transform:
   - {fileID: 8211905107884040429}
   - {fileID: 2001902560801347997}
   - {fileID: 4272640360200543779}
+  - {fileID: 8985445506785521043}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!54 &1113507585798263939
@@ -347,6 +591,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Mechanics::SERES.Mechanics.CharacterInputs
   move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jump: {fileID: 4843881589880057896, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  hit: {fileID: -98330667476214289, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  kick: {fileID: 3973826410032179041, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1001 &8537757622476572422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -448,3 +694,5 @@ MonoBehaviour:
   floorParam: Floor
   jumpParam: Jump
   doubleJumpParam: DoubleJump
+  attackParam: Attack
+  attackIndexParam: AttackIndex

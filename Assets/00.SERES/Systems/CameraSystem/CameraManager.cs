@@ -8,7 +8,9 @@ namespace SERES.Systems.CameraSystem
     {
         public GameModes.GameMode gameMode => _gameMode;
         public event Action onFree;
+        public event Action onLateral;
         public event Action onFixedFree;
+        public event Action onFixedLateral;
         public event Action onReset;
         
         [SerializeField]
@@ -25,6 +27,9 @@ namespace SERES.Systems.CameraSystem
                 case GameModes.GameMode.Free:
                     onFree?.Invoke();
                     break;
+                case GameModes.GameMode.Lateral:
+                    onLateral?.Invoke();
+                    break;
             }
         }
 
@@ -35,6 +40,9 @@ namespace SERES.Systems.CameraSystem
             {
                 case GameModes.GameMode.Free:
                     onFixedFree?.Invoke();
+                    break;
+                case GameModes.GameMode.Lateral:
+                    onFixedLateral?.Invoke();
                     break;
             }
         }
@@ -81,6 +89,11 @@ namespace SERES.Systems.CameraSystem
         public float upLimit;
         public bool activeDownLimit;
         public float downLimit;
+        public bool activeLeftLimit;
+        public float leftLimit;
+        public bool activeRightLimit;
+        public float rightLimit;
+        public float lateralDistance;
     }
     
 }

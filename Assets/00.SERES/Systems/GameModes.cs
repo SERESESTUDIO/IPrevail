@@ -2,6 +2,6 @@ namespace SERES.Systems
 {
     public class GameModes
     {
-        public enum GameMode { Free, Other }
+        public enum GameMode { Free, Lateral, Other }
     }
 }

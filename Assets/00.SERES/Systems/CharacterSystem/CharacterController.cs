@@ -30,13 +30,31 @@ namespace SERES.Systems.CharacterSystem
         {
             if (manager.GetGameMode() == myMode)
             {
-                manager.onFixedFree += InvokeFixedAction;
-                manager.onFree += InvokeAction;
+                switch(myMode)
+                {
+                    case GameModes.GameMode.Free:
+                        manager.onFixedFree += InvokeFixedAction;
+                        manager.onFree += InvokeAction;
+                        break;
+                    case GameModes.GameMode.Lateral:
+                        manager.onFixedLateral += InvokeFixedAction;
+                        manager.onLateral += InvokeAction;
+                        break;
+                }
             }
             else
             {
-                manager.onFixedFree -= InvokeFixedAction;
-                manager.onFree -= InvokeAction;
+                switch(myMode)
+                {
+                    case GameModes.GameMode.Free:
+                        manager.onFixedFree -= InvokeFixedAction;
+                        manager.onFree -= InvokeAction;
+                        break;
+                    case GameModes.GameMode.Lateral:
+                        manager.onFixedLateral -= InvokeFixedAction;
+                        manager.onLateral -= InvokeAction;
+                        break;
+                }
                 onReset.Invoke();
             }
         }

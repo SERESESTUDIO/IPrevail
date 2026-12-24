@@ -34,6 +34,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6038215048387180357}
+  - {fileID: 6874466483558316424}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 25, y: 0, z: 0}
 --- !u!20 &8849162477294903420
@@ -161,6 +162,11 @@ MonoBehaviour:
     upLimit: 0
     activeDownLimit: 0
     downLimit: 0
+    activeLeftLimit: 0
+    leftLimit: 0
+    activeRightLimit: 0
+    rightLimit: 0
+    lateralDistance: 0
   _gameMode: 0
 --- !u!1 &2960232438986773664
 GameObject:
@@ -255,10 +261,108 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Mechanics::SERES.Mechanics.CharacterCamera
   mainCamera: {fileID: 1845752402123877253}
-  offset: {x: 0, y: 4, z: -7}
   cameraManager: {fileID: 4573902608891376431}
+  offset: {x: 0, y: 4, z: -7}
   ySmooth: 1
   smooth: 5
   rotationSmooth: 1
   targetOffset: {x: 0, y: 1, z: 0}
+  limitStartSmooth: 0.5
   firstPlayerPercent: 25
+--- !u!1 &6362650576866431535
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6874466483558316424}
+  - component: {fileID: 8351447341208273958}
+  - component: {fileID: 2307400603478693454}
+  m_Layer: 0
+  m_Name: LateralMode
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6874466483558316424
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6362650576866431535}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7386560379436998712}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8351447341208273958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6362650576866431535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0119b9be0a96cfd4fa923dba97e47ba6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Systems::SERES.Systems.CameraSystem.CameraController
+  manager: {fileID: 4573902608891376431}
+  myMode: 1
+  onFixedAction:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2307400603478693454}
+        m_TargetAssemblyTypeName: SERES.Mechanics.LateralCamera, Mechanics
+        m_MethodName: Action
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onAction:
+    m_PersistentCalls:
+      m_Calls: []
+  onReset:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2307400603478693454}
+        m_TargetAssemblyTypeName: SERES.Mechanics.LateralCamera, Mechanics
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2307400603478693454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6362650576866431535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aff0af756aaaee14d9a1a9dfa8abec43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mechanics::SERES.Mechanics.LateralCamera
+  mainCamera: {fileID: 1845752402123877253}
+  cameraManager: {fileID: 4573902608891376431}
+  targetOffset: {x: 0, y: 1}
+  smooth: {x: 5, y: 2, z: 1}
+  rotationSmooth: 1

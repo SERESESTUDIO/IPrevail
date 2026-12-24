@@ -1,4 +1,5 @@
 using System;
+using SERES.Systems.CameraSystem;
 using SERES.Systems.PhaseSystem;
 using UnityEngine;
 
@@ -11,10 +12,13 @@ namespace SERES.Systems.CharacterSystem
         // Events owned by THIS manager. Only controllers subscribed to this instance receive them.
         public event Action onFree;
         public event Action onFixedFree;
+        public event Action onLateral;
+        public event Action onFixedLateral;
         public event Action onReset;
 
         [SerializeField]
         private GameModes.GameMode _gameMode;
+        private CharacterZoneItem _actualCharacterZone;
 
         public override void OnGamePlay()
         {
@@ -23,6 +27,9 @@ namespace SERES.Systems.CharacterSystem
             {
                 case GameModes.GameMode.Free:
                     onFree?.Invoke();
+                    break;
+                case GameModes.GameMode.Lateral:
+                    onLateral?.Invoke();
                     break;
             }
         }
@@ -35,7 +42,15 @@ namespace SERES.Systems.CharacterSystem
                 case GameModes.GameMode.Free:
                     onFixedFree?.Invoke();
                     break;
+                case GameModes.GameMode.Lateral:
+                    onFixedLateral?.Invoke();
+                    break;
             }
+        }
+        public void SetCharacterZone(CharacterZoneItem characterZone)
+        {
+            _actualCharacterZone = characterZone;
+            _gameMode = _actualCharacterZone.gameMode;
         }
         public override void OnInit()
         {
