@@ -1,38 +1,56 @@
+using System.Collections;
+using SERES.Systems;
 using SERES.Systems.AttackSystem;
 using UnityEngine;
 namespace SERES.Mechanics
 {
     public class CharacterAttack : MonoBehaviour
     {
-        public CharacterInputs characterInputs;
         public CharacterAnimations characterAnimations;
+        public EmitCharacterAttack emitCharacterAttack;
+        public Rigidbody rBody;
         public int startPunchIndex;
         public int finalPunchIndex;
         public int startKickIndex;
         public int finalKickIndex;
         public AttackDefinition[] attackDefinitions;
 
-        private bool _savePunchInputState;
-        private bool _saveKickInputState;
+        private bool _active;
+        private AttackDefinition _actualAttackDefinition;
+        private float _timer;
+
+        private EmitCharacterAttack.CharacterAction firstCharacterAction;
         public void Action()
         {
-            if(characterInputs.hit.action.IsPressed() != _savePunchInputState)
+            if (!_active)
             {
-                int ranPunch = Random.Range(startPunchIndex, finalPunchIndex + 1);
-                if(characterInputs.hit.action.IsPressed()) characterAnimations.SetAttack(attackDefinitions[ranPunch].attackIndex);
-                _savePunchInputState = characterInputs.hit.action.IsPressed();
+                rBody.useGravity = false;
+                if (emitCharacterAttack.GetCharacterActions().Length > 0)
+                {
+                    firstCharacterAction = emitCharacterAttack.GetFastAction();
+                }
+                if (firstCharacterAction == EmitCharacterAttack.CharacterAction.Hit)
+                {
+                    int ranPunch = Random.Range(startPunchIndex, finalPunchIndex + 1);
+                    characterAnimations.SetAttack(attackDefinitions[ranPunch].attackIndex);
+                    _actualAttackDefinition = attackDefinitions[ranPunch];
+                }
+                if (firstCharacterAction == EmitCharacterAttack.CharacterAction.Kick)
+                {
+                    int ranKick = Random.Range(startKickIndex, finalKickIndex + 1);
+                    characterAnimations.SetAttack(attackDefinitions[ranKick].attackIndex);
+                    _actualAttackDefinition = attackDefinitions[ranKick];
+                }
+                _active = true;
             }
-            if(characterInputs.kick.action.IsPressed() != _saveKickInputState)
-            {
-                int ranKick = Random.Range(startKickIndex, finalKickIndex + 1);
-                if(characterInputs.kick.action.IsPressed()) characterAnimations.SetAttack(attackDefinitions[ranKick].attackIndex);
-                _saveKickInputState = characterInputs.kick.action.IsPressed();
-            }
+            _timer += Time.deltaTime;
+            if (_timer >= _actualAttackDefinition.delay) emitCharacterAttack.RestartPreviewsMode();
         }
         public void Reset()
         {
-            _savePunchInputState = false;
-            _saveKickInputState = false;
+            _active = false;
+            if (_timer != 0) rBody.useGravity = true;
+            _timer = 0;
         }
     }
 }

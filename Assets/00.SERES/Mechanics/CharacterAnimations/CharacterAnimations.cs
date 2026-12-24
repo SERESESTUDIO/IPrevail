@@ -12,6 +12,7 @@ namespace SERES.Mechanics
         public string doubleJumpParam;
         public string attackParam;
         public string attackIndexParam;
+        public string blockAttackState;
 
         private float _velocity;
 
@@ -32,6 +33,10 @@ namespace SERES.Mechanics
         public void SetDoubleJumpAnimation()
         {
             animator.SetTrigger(doubleJumpParam);
+        }
+        public void BlockAttackState(bool state)
+        {
+            animator.SetBool(blockAttackState, state);
         }
         public void SetAttack(int attackIndex)
         {

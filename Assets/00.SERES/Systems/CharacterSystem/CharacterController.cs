@@ -40,6 +40,10 @@ namespace SERES.Systems.CharacterSystem
                         manager.onFixedLateral += InvokeFixedAction;
                         manager.onLateral += InvokeAction;
                         break;
+                    case GameModes.GameMode.Attack:
+                        manager.onFixedAttack += InvokeFixedAction;
+                        manager.onAttack += InvokeAction;
+                        break;
                 }
             }
             else
@@ -53,6 +57,10 @@ namespace SERES.Systems.CharacterSystem
                     case GameModes.GameMode.Lateral:
                         manager.onFixedLateral -= InvokeFixedAction;
                         manager.onLateral -= InvokeAction;
+                        break;
+                    case GameModes.GameMode.Attack:
+                        manager.onFixedAttack -= InvokeFixedAction;
+                        manager.onAttack -= InvokeAction;
                         break;
                 }
                 onReset.Invoke();

@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Systems::SERES.Systems.AttackSystem.AttackDefinition
   attackName: Kick03
   attackIndex: 5
+  delay: 0.25

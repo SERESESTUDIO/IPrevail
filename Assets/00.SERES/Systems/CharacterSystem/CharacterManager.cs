@@ -14,6 +14,8 @@ namespace SERES.Systems.CharacterSystem
         public event Action onFixedFree;
         public event Action onLateral;
         public event Action onFixedLateral;
+        public event Action onAttack;
+        public event Action onFixedAttack;
         public event Action onReset;
 
         [SerializeField]
@@ -31,6 +33,9 @@ namespace SERES.Systems.CharacterSystem
                 case GameModes.GameMode.Lateral:
                     onLateral?.Invoke();
                     break;
+                case GameModes.GameMode.Attack:
+                    onAttack?.Invoke();
+                    break;
             }
         }
 
@@ -44,6 +49,9 @@ namespace SERES.Systems.CharacterSystem
                     break;
                 case GameModes.GameMode.Lateral:
                     onFixedLateral?.Invoke();
+                    break;
+                case GameModes.GameMode.Attack:
+                    onFixedAttack?.Invoke();
                     break;
             }
         }
@@ -68,7 +76,10 @@ namespace SERES.Systems.CharacterSystem
             onReset?.Invoke();
         }
 
-
+        public void SetGameMode(GameModes.GameMode gameMode)
+        {
+            _gameMode = gameMode;
+        }
         public GameModes.GameMode GetGameMode()
         {
             return _gameMode;

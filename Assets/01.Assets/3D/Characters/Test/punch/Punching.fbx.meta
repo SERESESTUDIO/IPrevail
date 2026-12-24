@@ -34,8 +34,8 @@ ModelImporter:
       name: Punch02
       takeName: mixamo.com
       internalID: -203655887218126122
-      firstFrame: 0
-      lastFrame: 30
+      firstFrame: 5.3
+      lastFrame: 25.6
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

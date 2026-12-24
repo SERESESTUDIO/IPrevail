@@ -7,5 +7,6 @@ namespace SERES.Systems.AttackSystem
     {
         public string attackName;
         public int attackIndex;
+        public float delay;
     }
 }
